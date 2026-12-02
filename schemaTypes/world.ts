@@ -314,12 +314,30 @@ export default defineType({
       validation: (rule) => rule.max(40),
     }),
     defineField({
+      name: "menuStyle",
+      title: "Menu Style",
+      type: "string",
+      group: "menu",
+      description:
+        "Cara menampilkan menu. Otomatis: 1 gambar tunggal, 2 kolom, 3+ flipbook. Pilih Flipbook/Grid/Pager untuk memaksa salah satunya.",
+      options: {
+        layout: "radio",
+        list: [
+          {title: "Otomatis", value: "auto"},
+          {title: "Flipbook", value: "flipbook"},
+          {title: "Grid semua halaman", value: "grid"},
+          {title: "Pager satu halaman", value: "pager"},
+        ],
+      },
+      initialValue: "auto",
+    }),
+    defineField({
       name: "menuPanels",
       title: "Menu Panels",
       type: "array",
       group: "menu",
       description:
-        "1 panel = gambar tunggal, 2 panel = dua kolom, 3+ = pager. Panel tanpa gambar diabaikan.",
+        "1 panel = gambar tunggal, 2 panel = dua kolom, 3+ = flipbook. Gaya bisa dipaksa lewat Menu Style. Panel tanpa gambar diabaikan.",
       of: [MENU_PANEL],
     }),
 
