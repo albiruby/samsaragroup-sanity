@@ -319,7 +319,7 @@ export default defineType({
       type: "string",
       group: "menu",
       description:
-        "Cara menampilkan menu. Otomatis: 1 gambar tunggal, 2 kolom, 3+ flipbook. Pilih Flipbook/Grid/Pager untuk memaksa salah satunya.",
+        "Cara menampilkan menu. Otomatis: 1 gambar tunggal, 2+ flipbook. Pilih Grid atau Pager untuk tampilan lain.",
       options: {
         layout: "radio",
         list: [
@@ -337,7 +337,7 @@ export default defineType({
       type: "array",
       group: "menu",
       description:
-        "1 panel = gambar tunggal, 2 panel = dua kolom, 3+ = flipbook. Gaya bisa dipaksa lewat Menu Style. Panel tanpa gambar diabaikan.",
+        "1 panel = gambar tunggal, 2+ = flipbook. Gaya bisa dipilih lewat Menu Style (Otomatis/Flipbook/Grid/Pager). Panel tanpa gambar diabaikan.",
       of: [MENU_PANEL],
     }),
 
