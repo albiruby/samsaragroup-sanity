@@ -44,6 +44,7 @@ export default defineType({
       title: "Alt Text",
       type: "string",
       description: "Deskripsi gambar untuk aksesibilitas dan SEO. Muncul sebagai alt tag <img>.",
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "brand",

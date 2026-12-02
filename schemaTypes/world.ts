@@ -61,6 +61,14 @@ const MENU_PANEL = defineArrayMember({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "alt",
+      title: "Alt Text",
+      type: "string",
+      description:
+        "Deskripsi halaman menu untuk pembaca layar dan SEO. Kosongkan untuk memakai label halaman + nama brand.",
+      validation: (rule) => rule.max(160),
+    }),
+    defineField({
       name: "image",
       title: "Menu Image",
       type: "image",
@@ -107,14 +115,8 @@ const FEATURE_CARD = defineArrayMember({
 });
 
 const GALLERY_ITEM = defineArrayMember({
-  title: "Image",
-  type: "image",
-  options: { hotspot: true },
-});
-
-const GALLERY_SLIDE = defineArrayMember({
   name: "galleryItem",
-  title: "Slide",
+  title: "Image",
   type: "object",
   fields: [
     defineField({
@@ -122,17 +124,38 @@ const GALLERY_SLIDE = defineArrayMember({
       title: "Image",
       type: "image",
       options: { hotspot: true },
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "alt",
       title: "Alt Text",
       type: "string",
-      description: "Deskripsi gambar untuk aksesibilitas. Kosongkan untuk memakai nama brand.",
+      description:
+        "Deskripsi singkat untuk pembaca layar dan SEO. Kosongkan hanya jika gambar dekoratif dan centang Decorative.",
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          const parent = context.parent as { decorative?: boolean } | undefined;
+          if (parent?.decorative) return true;
+          return (value as string | undefined)?.trim()
+            ? true
+            : "Alt text wajib untuk gambar informatif. Centang Decorative untuk gambar dekoratif.";
+        }),
+    }),
+    defineField({
+      name: "decorative",
+      title: "Decorative",
+      type: "boolean",
+      description:
+        "Aktifkan untuk gambar ambience yang murni dekoratif. Alt text tidak wajib dan tidak dibacakan.",
+      initialValue: false,
     }),
   ],
   preview: {
-    select: { title: "alt", media: "image" },
-    prepare: ({ title, media }) => ({ title: title || "Slide", media }),
+    select: { title: "alt", media: "image", decorative: "decorative" },
+    prepare: ({ title, media, decorative }) => ({
+      title: title || (decorative ? "Decorative image" : "Image"),
+      media,
+    }),
   },
 });
 
@@ -182,17 +205,31 @@ export default defineType({
         "Alamat halaman. Contoh: samsara menjadi /samsara. Jangan diubah setelah live tanpa redirect. Lima slug di bawah dipakai route statis di kode, jadi jangan dipakai untuk brand baru.",
       options: { source: "name", maxLength: 96 },
       validation: (rule) =>
-        rule.required().custom((value, context) => {
+        rule.required().custom(async (value, context) => {
           const current = (value as { current?: string } | undefined)?.current;
           if (!current) return true;
           if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(current)) {
             return 'Slug hanya boleh huruf kecil, angka, dan tanda hubung (contoh: "nama-brand").';
           }
-          if (!RESERVED_SLUGS.includes(current)) return true;
+
           const id = context?.document?._id?.replace(/^drafts\./, "");
-          return id === `world-${current}`
-            ? true
-            : `Slug "${current}" dipakai halaman statis di website. Buat brand baru dengan slug lain.`;
+          if (RESERVED_SLUGS.includes(current) && id !== `world-${current}`) {
+            return `Slug "${current}" dipakai halaman statis di website. Buat brand baru dengan slug lain.`;
+          }
+
+          try {
+            const client = context.getClient({ apiVersion: "2024-01-01" });
+            const ids = id ? [id, `drafts.${id}`] : [];
+            const duplicates = await client.fetch<number>(
+              `count(*[_type == "world" && slug.current == $slug && !(_id in $ids)])`,
+              { slug: current, ids }
+            );
+            return duplicates === 0 || "Slug sudah dipakai brand lain.";
+          } catch {
+            // A network hiccup should not block an editor; the CI integrity
+            // check still catches duplicates before deploy.
+            return true;
+          }
         }),
     }),
     defineField({
@@ -255,8 +292,8 @@ export default defineType({
       type: "array",
       group: "hero",
       description:
-        "Slider besar di atas halaman brand. Maks 20. Satu gambar tampil sebagai gambar lebar tunggal; dua atau lebih menjadi carousel. Kosongkan untuk menyembunyikan carousel.",
-      of: [GALLERY_ITEM, GALLERY_SLIDE],
+        "Slider besar di atas halaman brand. Maks 20. Satu gambar tampil sebagai gambar lebar tunggal; dua atau lebih menjadi carousel. Isi alt atau tandai Decorative. Kosongkan untuk menyembunyikan carousel.",
+      of: [GALLERY_ITEM],
       validation: (rule) => rule.max(20),
     }),
 
