@@ -403,6 +403,7 @@ export default defineType({
       description:
         "1 panel = gambar tunggal, 2+ = flipbook. Gaya bisa dipilih lewat Menu Style (Otomatis/Flipbook/Grid/Pager). Panel tanpa gambar diabaikan.",
       of: [MENU_PANEL],
+      validation: (rule) => rule.max(60),
     }),
 
     defineField({
@@ -448,7 +449,17 @@ export default defineType({
       type: "number",
       group: "location",
       description: "Contoh: -6.6167",
-      validation: (rule) => rule.min(-90).max(90),
+      validation: (rule) =>
+        rule
+          .min(-90)
+          .max(90)
+          .custom((value, context) => {
+            const document = context.document as { mapLng?: number } | undefined;
+            if (typeof value === "number" && typeof document?.mapLng !== "number") {
+              return "Isi juga Map Longitude.";
+            }
+            return true;
+          }),
     }),
     defineField({
       name: "mapLng",
@@ -456,7 +467,17 @@ export default defineType({
       type: "number",
       group: "location",
       description: "Contoh: 106.85",
-      validation: (rule) => rule.min(-180).max(180),
+      validation: (rule) =>
+        rule
+          .min(-180)
+          .max(180)
+          .custom((value, context) => {
+            const document = context.document as { mapLat?: number } | undefined;
+            if (typeof value === "number" && typeof document?.mapLat !== "number") {
+              return "Isi juga Map Latitude.";
+            }
+            return true;
+          }),
     }),
     defineField({
       name: "mapZoom",
@@ -482,7 +503,19 @@ export default defineType({
       type: "string",
       group: "location",
       description:
-        "Nomor yang ditampilkan dan dipakai untuk tautan wa.me. Contoh: +62 852-8127-1988.",
+        "Nomor yang ditampilkan dan dipakai untuk tautan wa.me. Satu-satunya sumber nomor untuk Contact dan FIND US. Contoh: +62 852-8127-1988.",
+      validation: (rule) =>
+        rule.custom((value) => {
+          if (!value) return true;
+          if (!/^[+0-9()\s.-]+$/.test(value)) {
+            return "Gunakan angka, spasi, +, -, titik, atau tanda kurung.";
+          }
+          const digits = value.replace(/\D/g, "");
+          if (digits.length < 8 || digits.length > 15) {
+            return "Nomor harus 8–15 digit.";
+          }
+          return true;
+        }),
     }),
     defineField({
       name: "hours",
@@ -492,6 +525,7 @@ export default defineType({
       description:
         "Jam buka lokasi ini. Kosongkan untuk menyembunyikan baris jam di kartu.",
       of: [HOURS_ROW],
+      validation: (rule) => rule.max(6),
     }),
 
     defineField({
@@ -553,6 +587,7 @@ export default defineType({
           },
         }),
       ],
+      validation: (rule) => rule.max(4),
     }),
 
     defineField({

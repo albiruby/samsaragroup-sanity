@@ -76,20 +76,12 @@ export default defineType({
     defineField({
       name: "brand",
       title: "Brand",
-      type: "string",
+      type: "reference",
+      to: [{ type: "world" }],
       group: "role",
-      description: "Brand tempat lowongan ini berada. Kosongkan untuk lowongan grup.",
-      options: {
-        layout: "dropdown",
-        list: [
-          { title: "Samsara", value: "samsara" },
-          { title: "Svarga", value: "svarga" },
-          { title: "Acasa", value: "acasa" },
-          { title: "Outpace", value: "outpace" },
-          { title: "Grove", value: "grove" },
-          { title: "Samsara Group (all brands)", value: "group" },
-        ],
-      },
+      description:
+        "Brand atau lokasi tempat lowongan ini berada. Kosongkan untuk lowongan tingkat grup (Samsara Group).",
+      options: { disableNew: true },
     }),
     defineField({
       name: "location",
