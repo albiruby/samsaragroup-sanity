@@ -48,6 +48,16 @@ const sharedConfig = {
               ),
             S.divider(),
             S.listItem()
+              .id('about-page-item')
+              .title('About Page — Hero, Vision, Philosophy')
+              .child(
+                S.document()
+                  .schemaType('aboutPage')
+                  .documentId('aboutPage')
+                  .title('About Page'),
+              ),
+            S.divider(),
+            S.listItem()
               .id('world-item')
               .title('Brands & Brand Pages — World')
               .child(
@@ -96,16 +106,6 @@ const sharedConfig = {
                   .schemaType('careerPage')
                   .documentId('careerPage')
                   .title('Career Page'),
-              ),
-            S.divider(),
-            S.listItem()
-              .id('contact-item')
-              .title('Contact Page — Contact Info')
-              .child(
-                S.document()
-                  .schemaType('contactInfo')
-                  .documentId('contactInfo')
-                  .title('Contact Info - Legacy (tidak dipakai website)'),
               ),
           ]),
     }),
