@@ -7,17 +7,17 @@ const CITY_FIELD = suggestionInput(CITIES);
 
 export default defineType({
   name: "contactInfo",
-  title: "Contact Info",
+  title: "Contact Info (Legacy)",
   type: "document",
   description:
-    "Input: WhatsApp, alamat, jam → Output: blok kontak di halaman /contact. Satu dokumen untuk seluruh halaman. Field yang dikosongkan otomatis memakai nilai bawaan website.",
+    "Legacy — halaman Contact sekarang membaca Outlets di masing-masing dokumen brand. Field di sini tidak lagi dipakai website. Untuk mengubah nomor, alamat, atau jam, edit Outlets pada brand terkait.",
   fields: [
     defineField({
       name: "whatsapp",
-      title: "Nomor WhatsApp",
+      title: "Nomor WhatsApp (Legacy)",
       type: "array",
       description:
-        "Blok kiri halaman /contact. Tampil berurutan dari atas. Kosongkan untuk memakai 3 nomor bawaan website.",
+        "Legacy — tidak lagi dipakai halaman Contact. Edit nomor di Outlets pada dokumen brand.",
       of: [
         {
           type: "object",
@@ -69,10 +69,10 @@ export default defineType({
     }),
     defineField({
       name: "addresses",
-      title: "Alamat (Visit Us)",
+      title: "Alamat (Legacy)",
       type: "array",
       description:
-        "Blok kanan halaman /contact. Tampil berurutan dari atas. Kosongkan untuk memakai 3 alamat bawaan website.",
+        "Legacy — tidak lagi dipakai halaman Contact. Edit alamat di Outlets pada dokumen brand.",
       of: [
         {
           type: "object",
@@ -88,9 +88,10 @@ export default defineType({
     }),
     defineField({
       name: "hours",
-      title: "Jam Operasional",
+      title: "Jam Operasional (Legacy)",
       type: "string",
-      description: "Contoh: Mon–Sat: 09:00–18:00 · Sun: By appointment.",
+      description:
+        "Legacy — tidak lagi dipakai halaman Contact. Edit jam buka di setiap Outlet pada dokumen brand.",
     }),
   ],
   preview: {

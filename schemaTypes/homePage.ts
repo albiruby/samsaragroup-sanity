@@ -167,6 +167,16 @@ export default defineType({
       validation: (rule) => rule.max(60),
     }),
     defineField({
+      name: "brands",
+      title: "Brands on Homepage",
+      type: "array",
+      group: "brands",
+      description:
+        "Pilih maksimal 6 brand yang tampil di homepage. Drag untuk mengatur urutan. Kosongkan untuk memakai 6 brand publik pertama sesuai urutan brand. Kalau jumlahnya kurang dari 6, sel terakhir diisi tile See All Brands.",
+      of: [{ type: "reference", to: [{ type: "world" }] }],
+      validation: (rule) => rule.max(6),
+    }),
+    defineField({
       name: "seoTitle",
       title: "SEO Title",
       type: "string",

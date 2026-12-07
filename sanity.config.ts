@@ -105,7 +105,7 @@ const sharedConfig = {
                 S.document()
                   .schemaType('contactInfo')
                   .documentId('contactInfo')
-                  .title('Contact Info — WhatsApp, Alamat & Jam Operasional'),
+                  .title('Contact Info - Legacy (tidak dipakai website)'),
               ),
           ]),
     }),
