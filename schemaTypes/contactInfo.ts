@@ -10,14 +10,14 @@ export default defineType({
   title: "Contact Info (Legacy)",
   type: "document",
   description:
-    "Legacy — halaman Contact sekarang membaca Outlets di masing-masing dokumen brand. Field di sini tidak lagi dipakai website. Untuk mengubah nomor, alamat, atau jam, edit Outlets pada brand terkait.",
+    "Legacy — halaman Contact sekarang membaca field lokasi di masing-masing dokumen brand. Field di sini tidak lagi dipakai website. Untuk mengubah nomor, alamat, atau jam, edit grup 7 - Location & Map pada brand terkait.",
   fields: [
     defineField({
       name: "whatsapp",
       title: "Nomor WhatsApp (Legacy)",
       type: "array",
       description:
-        "Legacy — tidak lagi dipakai halaman Contact. Edit nomor di Outlets pada dokumen brand.",
+        "Legacy — tidak lagi dipakai halaman Contact. Edit nomor di grup 7 - Location & Map pada dokumen brand.",
       of: [
         {
           type: "object",
@@ -72,7 +72,7 @@ export default defineType({
       title: "Alamat (Legacy)",
       type: "array",
       description:
-        "Legacy — tidak lagi dipakai halaman Contact. Edit alamat di Outlets pada dokumen brand.",
+        "Legacy — tidak lagi dipakai halaman Contact. Edit alamat di grup 7 - Location & Map pada dokumen brand.",
       of: [
         {
           type: "object",
@@ -91,7 +91,7 @@ export default defineType({
       title: "Jam Operasional (Legacy)",
       type: "string",
       description:
-        "Legacy — tidak lagi dipakai halaman Contact. Edit jam buka di setiap Outlet pada dokumen brand.",
+        "Legacy — tidak lagi dipakai halaman Contact. Edit jam buka di grup 7 - Location & Map pada dokumen brand.",
     }),
   ],
   preview: {

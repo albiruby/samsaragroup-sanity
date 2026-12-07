@@ -48,7 +48,7 @@ const SPEC_ROW = defineArrayMember({
   },
 });
 
-const OUTLET_CITIES = ["Bogor", "Sukabumi", "Jakarta", "Bandung", "Bali", "Singapore"];
+const LOCATION_CITIES = ["Bogor", "Sukabumi", "Jakarta", "Bandung", "Bali", "Singapore"];
 
 const HOURS_ROW = defineArrayMember({
   name: "hoursRow",
@@ -71,107 +71,6 @@ const HOURS_ROW = defineArrayMember({
     }),
   ],
   preview: { select: { title: "label", subtitle: "value" } },
-});
-
-const OUTLET = defineArrayMember({
-  name: "outlet",
-  title: "Outlet",
-  type: "object",
-  fields: [
-    defineField({
-      name: "label",
-      title: "Outlet Label",
-      type: "string",
-      description:
-        "Nama lokasi singkat. Contoh: Bogor, Ciawi, Jakarta Selatan. Kalau kosong, dipakai nama kota.",
-      validation: (rule) => rule.max(60),
-    }),
-    defineField({
-      name: "city",
-      title: "City",
-      type: "string",
-      description:
-        "Dipakai untuk mengelompokkan kartu di halaman Contact. Contoh: Bogor, Sukabumi, Jakarta.",
-      components: { input: suggestionInput(OUTLET_CITIES) },
-      validation: (rule) => rule.required().max(60),
-    }),
-    defineField({
-      name: "address",
-      title: "Address",
-      type: "text",
-      rows: 3,
-      description: "Alamat lengkap outlet. Tampil di kartu Contact dan section FIND US.",
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: "whatsappDisplay",
-      title: "WhatsApp Display",
-      type: "string",
-      description: "Nomor yang dilihat pembaca. Contoh: +62 852-8127-1988.",
-      validation: (rule) => rule.max(24),
-    }),
-    defineField({
-      name: "whatsappNumber",
-      title: "WhatsApp Number for wa.me",
-      type: "string",
-      description:
-        "Hanya angka, tanpa '+', spasi, atau garis. Contoh: 6285281271988.",
-      validation: (rule) =>
-        rule.custom((value) => {
-          if (!value) return true;
-          return /^[0-9]{8,15}$/.test(value as string)
-            ? true
-            : "Hanya angka 8–15 digit, tanpa '+', spasi, atau garis.";
-        }),
-    }),
-    defineField({
-      name: "hours",
-      title: "Opening Hours",
-      type: "array",
-      description:
-        "Jam buka khusus outlet ini. Kosongkan untuk menyembunyikan baris jam di kartu.",
-      of: [HOURS_ROW],
-    }),
-    defineField({
-      name: "mapLat",
-      title: "Map Latitude",
-      type: "number",
-      description: "Contoh: -6.6167",
-      validation: (rule) => rule.min(-90).max(90),
-    }),
-    defineField({
-      name: "mapLng",
-      title: "Map Longitude",
-      type: "number",
-      description: "Contoh: 106.85",
-      validation: (rule) => rule.min(-180).max(180),
-    }),
-    defineField({
-      name: "mapZoom",
-      title: "Map Zoom",
-      type: "number",
-      description: "1 = dunia, 19 = bangunan. Default 16.",
-      initialValue: 16,
-      validation: (rule) => rule.integer().min(1).max(19),
-    }),
-    defineField({
-      name: "active",
-      title: "Active",
-      type: "boolean",
-      description:
-        "Matikan untuk menyembunyikan outlet ini dari website tanpa menghapus datanya.",
-      initialValue: true,
-    }),
-  ],
-  preview: {
-    select: { title: "label", city: "city", address: "address", active: "active" },
-    prepare: ({ title, city, address, active }) => ({
-      title: title || city || "Outlet",
-      subtitle: [city, address, active === false ? "Hidden" : null]
-        .filter(Boolean)
-        .join(" — "),
-    }),
-  },
 });
 
 const MENU_PANEL = defineArrayMember({
@@ -320,7 +219,8 @@ export default defineType({
       title: "Name",
       type: "string",
       group: "identity",
-      description: "Nama brand. Tampil sebagai judul besar di halaman brand & kartu /brands.",
+      description:
+        "Nama brand atau lokasi. Tampil sebagai judul besar di halaman brand dan kartu /brands. Untuk cabang di kota lain, sertakan kota, contoh: Samsara Jakarta.",
       validation: (rule) => rule.required().max(60),
     }),
     defineField({
@@ -329,7 +229,7 @@ export default defineType({
       type: "slug",
       group: "identity",
       description:
-        "Alamat halaman. Contoh: samsara menjadi /samsara. Jangan diubah setelah live tanpa redirect. Lima slug di bawah dipakai route statis di kode, jadi jangan dipakai untuk brand baru.",
+        "Alamat halaman. Satu dokumen = satu lokasi. Contoh: samsara menjadi /samsara; samsara-jakarta menjadi /samsara-jakarta. Jangan diubah setelah live tanpa redirect. Lima slug di bawah dipakai route statis di kode, jadi jangan dipakai untuk brand baru.",
       options: { source: "name", maxLength: 96 },
       validation: (rule) =>
         rule.required().custom(async (value, context) => {
@@ -506,13 +406,33 @@ export default defineType({
     }),
 
     defineField({
-      name: "outlets",
-      title: "Outlets / Locations",
-      type: "array",
+      name: "city",
+      title: "City",
+      type: "string",
       group: "location",
       description:
-        "Satu brand bisa punya banyak lokasi. Halaman Contact menampilkan satu kartu per outlet, dan halaman brand memakai outlet pertama yang aktif sebagai peta utama. Kosongkan hanya jika brand belum punya lokasi fisik.",
-      of: [OUTLET],
+        "Kota lokasi ini. Tampil sebagai label kecil di kartu Contact. Contoh: Bogor, Sukabumi, Jakarta.",
+      components: { input: suggestionInput(LOCATION_CITIES) },
+      validation: (rule) =>
+        rule.max(60).custom((value, context) => {
+          const document = context.document as
+            | { address?: string; whatsapp?: string }
+            | undefined;
+          const hasLocation = Boolean(document?.address || document?.whatsapp);
+          if (hasLocation && !value) {
+            return "Isi kota untuk brand yang punya alamat atau WhatsApp.";
+          }
+          return true;
+        }),
+    }),
+    defineField({
+      name: "locationLabel",
+      title: "Location Label",
+      type: "string",
+      group: "location",
+      description:
+        "Nama lokasi singkat. Contoh: Bogor, Ciawi, Jakarta Selatan. Kalau kosong, dipakai nama kota.",
+      validation: (rule) => rule.max(60),
     }),
     defineField({
       name: "mapHeading",
@@ -524,56 +444,53 @@ export default defineType({
     }),
     defineField({
       name: "mapLat",
-      title: "Map Latitude (Legacy)",
+      title: "Map Latitude",
       type: "number",
       group: "location",
-      description:
-        "Legacy — dipakai hanya jika daftar Outlets kosong. Isi koordinat di masing-masing Outlet.",
+      description: "Contoh: -6.6167",
       validation: (rule) => rule.min(-90).max(90),
     }),
     defineField({
       name: "mapLng",
-      title: "Map Longitude (Legacy)",
+      title: "Map Longitude",
       type: "number",
       group: "location",
-      description:
-        "Legacy — dipakai hanya jika daftar Outlets kosong. Isi koordinat di masing-masing Outlet.",
+      description: "Contoh: 106.85",
       validation: (rule) => rule.min(-180).max(180),
     }),
     defineField({
       name: "mapZoom",
-      title: "Map Zoom (Legacy)",
+      title: "Map Zoom",
       type: "number",
       group: "location",
-      description:
-        "Legacy — dipakai hanya jika daftar Outlets kosong. Default 16.",
+      description: "1 = dunia, 19 = bangunan. Default 16.",
       initialValue: 16,
       validation: (rule) => rule.integer().min(1).max(19),
     }),
     defineField({
       name: "address",
-      title: "Address (Legacy)",
+      title: "Address",
       type: "text",
       rows: 3,
       group: "location",
       description:
-        "Legacy — dipakai hanya jika daftar Outlets kosong. Untuk lokasi baru, isi alamat di Outlets.",
+        "Alamat lengkap lokasi. Tampil di kartu Contact dan section FIND US. Kosongkan jika brand belum punya lokasi fisik.",
     }),
     defineField({
       name: "whatsapp",
-      title: "WhatsApp Number (Legacy)",
+      title: "WhatsApp Number",
       type: "string",
       group: "location",
       description:
-        "Legacy — dipakai hanya jika daftar Outlets kosong. Untuk lokasi baru, isi WhatsApp di Outlets.",
+        "Nomor yang ditampilkan dan dipakai untuk tautan wa.me. Contoh: +62 852-8127-1988.",
     }),
     defineField({
       name: "hours",
-      title: "Opening Hours (Legacy)",
+      title: "Opening Hours",
       type: "array",
       group: "location",
       description:
-        "Legacy — dipakai hanya jika daftar Outlets kosong. Untuk lokasi baru, isi jam buka di masing-masing Outlet.",
+        "Jam buka lokasi ini. Kosongkan untuk menyembunyikan baris jam di kartu.",
       of: [HOURS_ROW],
     }),
 
@@ -742,6 +659,7 @@ export default defineType({
   preview: {
     select: {
       title: "name",
+      city: "city",
       tagline: "tagline",
       media: "image",
       status: "status",
@@ -749,12 +667,14 @@ export default defineType({
     },
     prepare({
       title,
+      city,
       tagline,
       media,
       status,
       order,
     }: {
       title?: string;
+      city?: string;
       tagline?: string;
       media?: unknown;
       status?: string;
@@ -763,7 +683,9 @@ export default defineType({
       const dot = status === "active" ? "●" : status === "draft" ? "◐" : "○";
       return {
         title: `${dot} ${title || "Untitled"}`,
-        subtitle: [order ? `#${order}` : null, tagline].filter(Boolean).join(" - "),
+        subtitle: [order ? `#${order}` : null, city, tagline]
+          .filter(Boolean)
+          .join(" - "),
         media: media as never,
       };
     },
