@@ -3,6 +3,17 @@
 All notable changes to the Samsara Group Studio are recorded here.
 Format: keep the newest release on top. Dates are ISO (`YYYY-MM-DD`).
 
+## Unreleased
+
+### Changed
+
+- Updated `sanity` and `@sanity/vision` from 6.27.0 to 6.28.0 and refreshed
+  `minimatch` to 11.0.12.
+- Added a `ws` override (8.23.1) to remove the `@module-federation` advisory.
+- Replaced the raw `npm audit` CI step with `npm run audit`, which fails on new
+  high/critical advisories and allowlists the known build-time `tar@7.5.24`.
+  Accepted risk and review date: `SECURITY.md`.
+
 ## 1.0.2 — 2026-11-26
 
 ### Added

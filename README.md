@@ -31,6 +31,7 @@ npm run dev        # http://localhost:3333
 
 | Perintah | Fungsi |
 |---|---|
+| `npm run audit` | Gate audit dependensi (allowlist build-time di `scripts/audit-gate.mjs`) |
 | `npm run dev` | Studio lokal |
 | `npm run build` | Build bundle Studio ke `dist/` |
 | `npm run deploy` | Deploy kedua workspace ke Sanity hosting |
@@ -38,6 +39,9 @@ npm run dev        # http://localhost:3333
 | `npm run lint` | ESLint |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run deploy-graphql` | Deploy ulang GraphQL API |
+
+Temuan dependensi build-time yang sudah diterima beserta jadwal review ada di
+[`SECURITY.md`](SECURITY.md).
 
 ## Isi repo
 

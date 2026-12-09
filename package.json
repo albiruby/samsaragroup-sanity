@@ -15,6 +15,7 @@
   },
   "packageManager": "npm@11.19.1",
   "scripts": {
+    "audit": "node scripts/audit-gate.mjs",
     "build": "sanity build",
     "deploy": "sanity deploy",
     "deploy-graphql": "sanity graphql deploy",
