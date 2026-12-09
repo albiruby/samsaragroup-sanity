@@ -519,11 +519,11 @@ export default defineType({
     }),
     defineField({
       name: "hours",
-      title: "Opening Hours",
+      title: "Opening Hours (optional)",
       type: "array",
       group: "location",
       description:
-        "Jam buka lokasi ini. Kosongkan untuk menyembunyikan baris jam di kartu.",
+        "Opsional. Kosongkan saja — tombol OPEN IN MAPS sudah menampilkan jam buka lengkap dan selalu terbaru. Isi hanya kalau ingin jam ringkas tampil di kartu Contact dan blok FIND US.",
       of: [HOURS_ROW],
       validation: (rule) => rule.max(6),
     }),
