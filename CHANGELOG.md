@@ -7,6 +7,9 @@ Format: keep the newest release on top. Dates are ISO (`YYYY-MM-DD`).
 
 ### Changed
 
+- Updated `sanity` and `@sanity/vision` from 6.28.0 to 6.28.1 (patch; range `^6.28.0`
+  sudah mencakupnya, jadi `package.json` tidak berubah dan lockfile yang bergerak).
+  `npm run build`, `typecheck`, dan `npm run audit` tetap hijau.
 - Updated `sanity` and `@sanity/vision` from 6.27.0 to 6.28.0 and refreshed
   `minimatch` to 11.0.12.
 - Added a `ws` override (8.23.1) to remove the `@module-federation` advisory.

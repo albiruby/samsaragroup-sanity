@@ -23,7 +23,7 @@ data pribadi pelanggan, atau berkas internal di dalam dokumen CMS.
 Studio memakai Sanity CLI saat `dev`, `build`, `deploy`, dan audit. Sebagian dependensi
 transitif CLI masih membawa advisory yang belum diperbaiki upstream.
 
-Status 9 Desember 2026 (`npm audit`): **0 critical, 3 high, 14 moderate**. Seluruh temuan
+Status 10 Desember 2026 (`npm audit`): **0 critical, 3 high, 17 moderate**. Seluruh temuan
 high berasal dari satu rantai:
 
 | Paket         | Versi  | Rantai                                 | Kenapa diterima                                                                                   |
@@ -32,9 +32,17 @@ high berasal dari satu rantai:
 | `skills`      | 1.10.1 | Sanity CLI                             | ikut hilang saat `tar` diperbarui                                                                 |
 | `@sanity/cli` | 8.40.1 | propagasi dari `tar`                   | sama                                                                                              |
 
-Moderate 14 hampir semuanya `@oclif/core@4.14.0` → `minimatch@10.2.6`; Sanity CLI masih
-memakai `@oclif/core ^4`, perbaikannya baru ada di v5. Risikonya CLI-time (glob/DoS),
-bukan runtime Studio.
+Moderate 17 terbagi dua rantai CLI-time, keduanya di bawah `sanity` → `@sanity/cli@8.40.1`:
+
+- `@oclif/core@4.14.0` → `minimatch@10.2.6`. Sanity CLI masih memakai `@oclif/core ^4`,
+  perbaikannya baru ada di v5.
+- `@sanity/cli-build` → `node-html-parser@7.1.0` → `css-select@5.2.2` → `css-what@6.2.2`.
+  Advisory `css-what` baru terbit pada 10 Des 2026; versinya tidak berubah karena update
+  `sanity` 6.28.1. `css-what@7` adalah perbaikan major yang belum diadopsi hulu.
+
+Risiko keduanya CLI-time (glob/DoS/CSS selector parsing), bukan runtime Studio. Angka 17
+moderate juga muncul saat `npm audit` dijalankan pada lockfile sebelum update
+(`sanity@6.28.0`), jadi kenaikan dari 14 bukan akibat pembaruan ini.
 
 `npm run audit` adalah gate CI. Skrip `scripts/audit-gate.mjs` hanya menerima
 `tar@7.5.24` pada level high; critical selalu gagal dan high baru di luar allowlist juga
