@@ -7,6 +7,8 @@ Format: keep the newest release on top. Dates are ISO (`YYYY-MM-DD`).
 
 ### Changed
 
+- Updated dev tooling to `@types/react` 19.3.4, `eslint` 10.17.0, and
+  `prettier` 3.10.3 (patch; ranges unchanged, lockfile only). Checks remain green.
 - Updated `sanity` and `@sanity/vision` from 6.28.1 to 7.0.0 (major) and
   `styled-components` from 6.6.0 to 6.7.0 (v7 peer requirement). Node 24.22.1,
   React 19.3.1, and the existing `definePlugin`/`structureTool`/`visionTool`
