@@ -23,35 +23,25 @@ data pribadi pelanggan, atau berkas internal di dalam dokumen CMS.
 Studio memakai Sanity CLI saat `dev`, `build`, `deploy`, dan audit. Sebagian dependensi
 transitif CLI masih membawa advisory yang belum diperbaiki upstream.
 
-Status 10 Desember 2026 (`npm audit`): **0 critical, 3 high, 17 moderate**. Seluruh temuan
-high berasal dari satu rantai:
+Status 15 Desember 2026 (`npm audit`): **0 critical, 0 high, 14 moderate**. Sejak upgrade
+ke `sanity@7.0.0`, rantai `tar`/`skills`/`@sanity/cli-build` yang sebelumnya menjadi satu-satunya
+temuan high sudah hilang, begitu juga rantai `node-html-parser` → `css-what`.
 
-| Paket         | Versi  | Rantai                                 | Kenapa diterima                                                                                   |
-| ------------- | ------ | -------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `tar`         | 7.5.24 | `skills@1.10.1` ← `@sanity/cli@8.40.1` | hanya dipakai CLI; `skills` terbaru masih `tar ^7.5.22`; `tar` 8.1.5 milik CLI sendiri sudah aman |
-| `skills`      | 1.10.1 | Sanity CLI                             | ikut hilang saat `tar` diperbarui                                                                 |
-| `@sanity/cli` | 8.40.1 | propagasi dari `tar`                   | sama                                                                                              |
+Seluruh 14 moderate tersisa berasal dari satu rantai CLI-time:
 
-Moderate 17 terbagi dua rantai CLI-time, keduanya di bawah `sanity` → `@sanity/cli@8.40.1`:
+- `@oclif/core@4.14.0` → `minimatch@10.2.6` (DoS lewat globparts amplification dan
+  `minimatch.escape()`).
 
-- `@oclif/core@4.14.0` → `minimatch@10.2.6`. Sanity CLI masih memakai `@oclif/core ^4`,
-  perbaikannya baru ada di v5.
-- `@sanity/cli-build` → `node-html-parser@7.1.0` → `css-select@5.2.2` → `css-what@6.2.2`.
-  Advisory `css-what` baru terbit pada 10 Des 2026; versinya tidak berubah karena update
-  `sanity` 6.28.1. `css-what@7` adalah perbaikan major yang belum diadopsi hulu.
+`@oclif/core` 4.x berhenti di 4.14.0 dan `minimatch` 10.x berhenti di 10.2.6; perbaikannya
+baru ada di `@oclif/core` 5.x, yang belum diadopsi Sanity CLI. Risikonya CLI-time
+(glob/DoS), bukan runtime Studio, dan tidak ada perbaikan non-breaking yang tersedia saat ini.
 
-Risiko keduanya CLI-time (glob/DoS/CSS selector parsing), bukan runtime Studio. Angka 17
-moderate juga muncul saat `npm audit` dijalankan pada lockfile sebelum update
-(`sanity@6.28.0`), jadi kenaikan dari 14 bukan akibat pembaruan ini.
-
-`npm run audit` adalah gate CI. Skrip `scripts/audit-gate.mjs` hanya menerima
-`tar@7.5.24` pada level high; critical selalu gagal dan high baru di luar allowlist juga
-gagal. Review berikutnya: **9 Januari 2027**, atau lebih cepat saat `skills`/`@sanity/cli`
-merilis versi baru.
+`npm run audit` adalah gate CI. Skrip `scripts/audit-gate.mjs` gagal pada setiap advisory
+high/critical yang tidak masuk allowlist; allowlist saat ini kosong karena tidak ada lagi
+temuan high. Review berikutnya: **15 Maret 2027**, atau lebih cepat saat Sanity CLI memakai
+`@oclif/core` 5.
 
 Jangan menjalankan `npm audit fix --force`: npm akan menurunkan `sanity` ke 5.14.1.
-Override `ws` 8.23.1 ada di `package.json` untuk menghapus advisory yang sudah diperbaiki;
-hapus override itu saat workbench memakai `@module-federation/dts-plugin` ≥ 2.9.7.
 
 Paket CLI di atas tidak ikut ke bundle browser Studio yang di-deploy. `npm audit --omit=dev`
 tetap menghitungnya karena `sanity` adalah dependency produksi.

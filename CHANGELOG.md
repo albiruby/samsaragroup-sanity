@@ -13,7 +13,13 @@ Format: keep the newest release on top. Dates are ISO (`YYYY-MM-DD`).
   `styled-components` from 6.6.0 to 6.7.0 (v7 peer requirement). Node 24.22.1,
   React 19.3.1, and the existing `definePlugin`/`structureTool`/`visionTool`
   setup already meet v7; no source changes were needed. `build`, `typecheck`,
-  `lint`, and `audit` are green; high/critical advisories are now 0 (was 2 high).
+  `lint`, and `audit` are green; high/critical advisories are now 0 (was 3 high).
+- Emptied the `scripts/audit-gate.mjs` allowlist because v7 removed the
+  `tar`/`skills` chain; it stays in place for future build-time fixes.
+- Updated the audit status in `SECURITY.md` to 15 Dec 2026: 0 high, 14 moderate
+  (`@oclif/core@4.14.0` → `minimatch@10.2.6`), review 15 Mar 2027.
+- Removed the `ws` override: `@module-federation/dts-plugin@2.9.7` now pins
+  `ws@8.23.1` itself, so the override no longer did anything.
 - Updated `sanity` and `@sanity/vision` from 6.28.0 to 6.28.1 (patch; range `^6.28.0`
   sudah mencakupnya, jadi `package.json` tidak berubah dan lockfile yang bergerak).
   `npm run build`, `typecheck`, dan `npm run audit` tetap hijau.

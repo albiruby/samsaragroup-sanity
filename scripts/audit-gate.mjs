@@ -3,7 +3,7 @@
 // Dependency audit gate for CI.
 //
 // Fails on high/critical advisories that are not explicitly accepted below.
-// Accepted entries are build/CLI-only and documented in SECURITY.md. Remove an
+// Accepted entries must be build/CLI-only and documented in SECURITY.md. Remove an
 // entry as soon as upstream ships a release with the fixed dependency.
 
 import {execSync} from 'node:child_process'
@@ -12,9 +12,9 @@ import {join} from 'node:path'
 
 const BLOCKING = new Set(['high', 'critical'])
 
-const ACCEPTED = new Map([
-  ['tar@7.5.24', 'Build/CLI-only via skills@1.10.1 (Sanity CLI); skills still pins tar ^7.5.22.'],
-])
+// Empty since sanity@7.0.0 dropped the tar/skills chain. Keep the mechanism in
+// place so a new build-time advisory has to be accepted explicitly.
+const ACCEPTED = new Map()
 
 function readAudit() {
   try {
