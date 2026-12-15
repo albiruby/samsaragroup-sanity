@@ -7,6 +7,11 @@ Format: keep the newest release on top. Dates are ISO (`YYYY-MM-DD`).
 
 ### Changed
 
+- Updated `sanity` and `@sanity/vision` from 6.28.1 to 7.0.0 (major) and
+  `styled-components` from 6.6.0 to 6.7.0 (v7 peer requirement). Node 24.22.1,
+  React 19.3.1, and the existing `definePlugin`/`structureTool`/`visionTool`
+  setup already meet v7; no source changes were needed. `build`, `typecheck`,
+  `lint`, and `audit` are green; high/critical advisories are now 0 (was 2 high).
 - Updated `sanity` and `@sanity/vision` from 6.28.0 to 6.28.1 (patch; range `^6.28.0`
   sudah mencakupnya, jadi `package.json` tidak berubah dan lockfile yang bergerak).
   `npm run build`, `typecheck`, dan `npm run audit` tetap hijau.

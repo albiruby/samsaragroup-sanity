@@ -31,11 +31,11 @@
     "samsara-group"
   ],
   "dependencies": {
-    "@sanity/vision": "^6.28.0",
+    "@sanity/vision": "^7.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sanity": "^6.28.0",
-    "styled-components": "^6.6.0"
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@sanity/eslint-config-studio": "^7",
