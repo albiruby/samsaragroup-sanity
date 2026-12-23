@@ -99,7 +99,7 @@ const MENU_PANEL = defineArrayMember({
       title: "Menu Image",
       type: "image",
       options: { hotspot: true },
-      description: "Tampil di: kartu /brands. Foto potret 4:5. Berbeda dari Gallery di tab 3.",
+      description: "Tampil di: bagian MENU di halaman brand. Satu gambar = satu halaman menu.",
       validation: (rule) => rule.required(),
     }),
   ],
@@ -298,7 +298,7 @@ export default defineType({
       group: "listing",
       options: { hotspot: true },
       description:
-        "Thumbnail kartu di /brands. Rasio ideal potret 4:5, bukan landscape. Berbeda dari hero carousel di bawah.",
+        "Tampil di: kartu brand (terpotong landscape di /brands, potret 4:5 di Home versi HP) dan foto potret di halaman brand. Pakai foto potret 4:5 dengan objek utama di tengah.",
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -308,7 +308,7 @@ export default defineType({
       group: "listing",
       options: { hotspot: true },
       description:
-        "Tampil di: tengah kartu /brands (putih), atas halaman brand (putih), dan strip logo Career (hitam). PNG/SVG transparan, satu warna. Kosong = teks nama.",
+        "Tampil di: tengah kartu /brands (putih), layar pertama Home, dan atas halaman brand (putih). PNG/SVG transparan, satu warna. Kosong = teks nama.",
     }),
 
     defineField({
