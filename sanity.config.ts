@@ -23,90 +23,74 @@ const sharedConfig = {
     structureTool({
       structure: (S) =>
         S.list()
-          .title('Content by Page')
+          .title('Konten Website')
           .items([
+            S.divider().title('Brand'),
+            S.listItem()
+              .id('world-item')
+              .title('Halaman Brand')
+              .schemaType('world')
+              .child(
+                S.documentTypeList('world')
+                  .id('world-list')
+                  .title('Halaman Brand')
+                  .defaultOrdering([{field: 'order', direction: 'asc'}]),
+              ),
+            S.listItem()
+              .id('brand-nav-item')
+              .title('Menu Header BRANDS')
+              .schemaType('brandNav')
+              .child(S.document().schemaType('brandNav').documentId('brandNav').title('Menu Header BRANDS')),
+
+            S.divider().title('Home'),
             S.listItem()
               .id('home-page-item')
-              .title('Home Page — Hero, About Us, Our Brands')
-              .child(
-                S.document()
-                  .schemaType('homePage')
-                  .documentId('homePage')
-                  .title('Home Page — Hero, About Us, Our Brands'),
-              ),
-            S.divider(),
+              .title('Teks & Gambar Home')
+              .schemaType('homePage')
+              .child(S.document().schemaType('homePage').documentId('homePage').title('Teks & Gambar Home')),
             S.listItem()
               .id('home-marquee')
-              .title('Home Page — Rolling Gallery')
+              .title('Galeri Berjalan')
+              .schemaType('carouselImage')
               .child(
                 carouselList(S, {
                   id: 'home-rolling',
-                  title: 'Home Page — Rolling Gallery',
+                  title: 'Galeri Berjalan',
                   placement: 'home',
                   templateId: 'carouselImage-home',
                 }),
               ),
-            S.divider(),
+
+            S.divider().title('About'),
             S.listItem()
               .id('about-page-item')
-              .title('About Page — Hero, Vision, Philosophy')
-              .child(
-                S.document()
-                  .schemaType('aboutPage')
-                  .documentId('aboutPage')
-                  .title('About Page'),
-              ),
-            S.divider(),
-            S.listItem()
-              .id('world-item')
-              .title('Brands & Brand Pages — World')
-              .child(
-                S.documentTypeList('world')
-                  .id('world-list')
-                  .title('World — Thumbnail, Hero Carousel & Konten Halaman'),
-              ),
-            S.divider(),
-            S.listItem()
-              .id('brand-nav-item')
-              .title('Header Menu — BRANDS Dropdown')
-              .child(
-                S.document()
-                  .schemaType('brandNav')
-                  .documentId('brandNav')
-                  .title('BRANDS Dropdown — Baris & Urutan Menu'),
-              ),
-            S.divider(),
+              .title('Halaman About')
+              .schemaType('aboutPage')
+              .child(S.document().schemaType('aboutPage').documentId('aboutPage').title('Halaman About')),
+
+            S.divider().title('Events'),
             S.listItem()
               .id('events-item')
-              .title('Events Page — Event')
-              .child(S.documentTypeList('event').id('events-list').title('Events — Daftar Event')),
+              .title('Daftar Event')
+              .schemaType('event')
+              .child(S.documentTypeList('event').id('events-list').title('Daftar Event')),
             S.listItem()
               .id('events-page-item')
-              .title('Events Page — Teks Halaman')
-              .child(
-                S.document()
-                  .schemaType('eventsPage')
-                  .documentId('eventsPage')
-                  .title('Events Page — Hero, Empty State & SEO'),
-              ),
-            S.divider(),
+              .title('Teks Halaman Events')
+              .schemaType('eventsPage')
+              .child(S.document().schemaType('eventsPage').documentId('eventsPage').title('Teks Halaman Events')),
+
+            S.divider().title('Career'),
             S.listItem()
               .id('career-item')
-              .title('Career Page — Career')
-              .child(
-                S.documentTypeList('career')
-                  .id('career-list')
-                  .title('Career — Daftar Lowongan'),
-              ),
+              .title('Daftar Lowongan')
+              .schemaType('career')
+              .child(S.documentTypeList('career').id('career-list').title('Daftar Lowongan')),
             S.listItem()
               .id('career-page-item')
-              .title('Career Page — Teks Halaman')
-              .child(
-                S.document()
-                  .schemaType('careerPage')
-                  .documentId('careerPage')
-                  .title('Career Page'),
-              ),
+              .title('Teks Halaman Career')
+              .schemaType('careerPage')
+              .child(S.document().schemaType('careerPage').documentId('careerPage').title('Teks Halaman Career')),
           ]),
     }),
   ],

@@ -28,12 +28,15 @@ const ROW = defineArrayMember({
     }),
   ],
   preview: {
-    select: { title: "title", brands: "brands" },
-    prepare({ title, brands }: { title?: string; brands?: unknown[] }) {
-      const count = Array.isArray(brands) ? brands.length : 0;
+    select: { title: "title", brands: "brands", a: "brands.0.name", b: "brands.1.name", c: "brands.2.name" },
+    prepare({ title, brands, a, b, c }: { title?: string; brands?: object; a?: string; b?: string; c?: string }) {
+      // Selecting brands.0.name turns `brands` into an index-keyed object.
+      const count = brands ? Object.keys(brands).length : 0;
       return {
         title: title || "Row — Judul Kosong (Pakai Tagline Brand)",
-        subtitle: count ? `${count} brand` : "Belum ada brand",
+        subtitle: count
+          ? [a, b, c].filter(Boolean).join(", ") + (count > 3 ? ` +${count - 3}` : "")
+          : "Belum ada brand",
       };
     },
   },
@@ -41,7 +44,7 @@ const ROW = defineArrayMember({
 
 export default defineType({
   name: "brandNav",
-  title: "BRANDS Dropdown",
+  title: "Menu Header BRANDS",
   type: "document",
   description:
     "Isi dropdown BRANDS di header (desktop & popup mobile). Dokumen ini yang menentukan urutan baris dan brand apa saja yang tampil. Cukup satu dokumen.",
@@ -87,7 +90,7 @@ export default defineType({
   ],
   preview: {
     prepare() {
-      return { title: "BRANDS Dropdown" };
+      return { title: "Menu Header BRANDS" };
     },
   },
 });

@@ -99,7 +99,7 @@ const MENU_PANEL = defineArrayMember({
       title: "Menu Image",
       type: "image",
       options: { hotspot: true },
-      description: "Gambar halaman menu. Bisa di-zoom dengan klik.",
+      description: "Tampil di: kartu /brands. Foto potret 4:5. Berbeda dari Gallery di tab 3.",
       validation: (rule) => rule.required(),
     }),
   ],
@@ -213,6 +213,10 @@ export default defineType({
     { name: "seo", title: "9 — SEO" },
     { name: "publishing", title: "10 — Publishing" },
   ],
+  fieldsets: [
+    { name: "heroText", title: "Teks Judul (opsional)", options: { columns: 2 } },
+    { name: "map", title: "Peta", options: { columns: 2 } },
+  ],
   fields: [
     defineField({
       name: "name",
@@ -265,7 +269,7 @@ export default defineType({
       type: "string",
       group: "listing",
       description:
-        "Contoh: The Listening Room. Jadi judul baris di dropdown navigasi BRANDS, dan tampil di kartu /brands serta di bawah judul halaman brand. Juga fallback meta description.",
+        "Tampil di: kartu /brands, judul baris menu BRANDS, dan bawah judul halaman brand. Contoh: The Listening Room.",
       validation: (rule) => rule.max(80),
     }),
     defineField({
@@ -274,7 +278,7 @@ export default defineType({
       type: "string",
       group: "listing",
       description:
-        "Baris kecil di dropdown navigasi BRANDS. Contoh: Vinyl — Dining — Culture. Juga fallback meta description.",
+        "Tampil di: baris kecil menu BRANDS dan kartu brand di Home. Contoh: Vinyl - Dining - Culture.",
       validation: (rule) => rule.max(80),
     }),
     defineField({
@@ -294,7 +298,7 @@ export default defineType({
       group: "listing",
       options: { hotspot: true },
       description:
-        "Logo monochrome (PNG/SVG, transparan). Tampil putih di tengah kartu /brands dan di logo marquee footer. Kosongkan untuk memakai teks nama.",
+        "Tampil di: tengah kartu /brands (warna putih) dan logo berjalan di footer. PNG/SVG transparan, satu warna. Kosong = teks nama.",
     }),
 
     defineField({
@@ -302,6 +306,7 @@ export default defineType({
       title: "Hero Eyebrow",
       type: "string",
       group: "hero",
+      fieldset: "heroText",
       description: "Label kecil di atas judul. Kosongkan untuk memakai BRANDS.",
       validation: (rule) => rule.max(24),
     }),
@@ -310,6 +315,7 @@ export default defineType({
       title: "Hero Title",
       type: "string",
       group: "hero",
+      fieldset: "heroText",
       description: "Judul besar. Kosongkan untuk memakai nama brand (uppercase).",
       validation: (rule) => rule.max(60),
     }),
@@ -440,6 +446,7 @@ export default defineType({
       title: "Map Heading",
       type: "string",
       group: "location",
+      fieldset: "map",
       description: "Kosongkan untuk memakai FIND US.",
       validation: (rule) => rule.max(40),
     }),
@@ -448,6 +455,7 @@ export default defineType({
       title: "Map Latitude",
       type: "number",
       group: "location",
+      fieldset: "map",
       description: "Contoh: -6.6167",
       validation: (rule) =>
         rule
@@ -466,6 +474,7 @@ export default defineType({
       title: "Map Longitude",
       type: "number",
       group: "location",
+      fieldset: "map",
       description: "Contoh: 106.85",
       validation: (rule) =>
         rule
@@ -484,6 +493,7 @@ export default defineType({
       title: "Map Zoom",
       type: "number",
       group: "location",
+      fieldset: "map",
       description: "1 = dunia, 19 = bangunan. Default 16.",
       initialValue: 16,
       validation: (rule) => rule.integer().min(1).max(19),
@@ -648,7 +658,7 @@ export default defineType({
       type: "number",
       group: "publishing",
       description:
-        "Urutan tampil di /brands, navigasi, dan sitemap. Angka kecil tampil lebih dulu. Kosong = paling akhir. Default 100.",
+        "Urutan di /brands dan sitemap, angka kecil lebih dulu. Urutan menu header diatur terpisah di Menu Header BRANDS.",
       initialValue: 100,
       validation: (rule) => rule.integer().min(1).max(999),
     }),
@@ -658,7 +668,7 @@ export default defineType({
       type: "string",
       group: "publishing",
       description:
-        "Active = tampil di website. Draft = 404, hanya terlihat di Studio. Archived = 404, disimpan sebagai arsip.",
+        "Active = tampil. Draft atau Archived = hilang dari website (halaman 404).",
       initialValue: "active",
       options: {
         layout: "radio",
@@ -677,7 +687,7 @@ export default defineType({
       type: "boolean",
       group: "publishing",
       description:
-        "Brand unggulan. Tampil di /brands, sebagai baris sendiri di dropdown navigasi (semua halaman), dan di sitemap. Penting: Featured = false membuat halaman /<slug> mengembalikan 404 — brand hilang total dari situs, bukan hanya dari daftar. Gunakan status Draft jika hanya ingin menyembunyikan tanpa menghapus dokumen.",
+        "Biarkan menyala. Kalau dimatikan, brand hilang dari seluruh website dan halamannya 404.",
       initialValue: true,
     }),
   ],
@@ -696,6 +706,7 @@ export default defineType({
       title: "name",
       city: "city",
       tagline: "tagline",
+      featured: "featured",
       media: "image",
       status: "status",
       order: "order",
@@ -707,6 +718,7 @@ export default defineType({
       media,
       status,
       order,
+      featured,
     }: {
       title?: string;
       city?: string;
@@ -714,11 +726,19 @@ export default defineType({
       media?: unknown;
       status?: string;
       order?: number;
+      featured?: boolean;
     }) {
-      const dot = status === "active" ? "●" : status === "draft" ? "◐" : "○";
+      const state =
+        featured === false
+          ? "Tersembunyi"
+          : status === "active"
+            ? "Tayang"
+            : status === "draft"
+              ? "Draft"
+              : "Arsip";
       return {
-        title: `${dot} ${title || "Untitled"}`,
-        subtitle: [order ? `#${order}` : null, city, tagline]
+        title: title || "Untitled",
+        subtitle: [state, order ? `#${order}` : null, city, tagline]
           .filter(Boolean)
           .join(" - "),
         media: media as never,
