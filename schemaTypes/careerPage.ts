@@ -44,8 +44,9 @@ export default defineType({
       title: "Tampilkan Strip Logo Brand",
       type: "boolean",
       group: "listings",
-      initialValue: true,
-      description: "Matikan untuk menyembunyikan blok logo lima brand di atas daftar lowongan.",
+      hidden: true,
+      readOnly: true,
+      deprecated: { reason: "Strip logo brand sudah dihapus dari halaman Career." },
     }),
     defineField({
       name: "positionsHeading",

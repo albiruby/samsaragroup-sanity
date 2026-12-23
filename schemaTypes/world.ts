@@ -282,6 +282,16 @@ export default defineType({
       validation: (rule) => rule.max(80),
     }),
     defineField({
+      name: "brandColor",
+      title: "Brand Color",
+      type: "string",
+      group: "listing",
+      description:
+        "Warna khas brand, format #RRGGBB. Contoh: #A2481F. Tampil di: atas halaman brand, dan pada kartu, menu, serta layar pertama Home saat brand disorot. Teks di atasnya putih, jadi warna yang terlalu terang otomatis digelapkan. Kosong = warna bawaan.",
+      validation: (rule) =>
+        rule.regex(/^#[0-9a-fA-F]{6}$/, { name: "hex" }).error("Tulis dengan format #RRGGBB, contoh: #A2481F."),
+    }),
+    defineField({
       name: "image",
       title: "Card Image",
       type: "image",
@@ -298,7 +308,7 @@ export default defineType({
       group: "listing",
       options: { hotspot: true },
       description:
-        "Tampil di: tengah kartu /brands (warna putih) dan logo berjalan di footer. PNG/SVG transparan, satu warna. Kosong = teks nama.",
+        "Tampil di: tengah kartu /brands (putih), atas halaman brand (putih), dan strip logo Career (hitam). PNG/SVG transparan, satu warna. Kosong = teks nama.",
     }),
 
     defineField({

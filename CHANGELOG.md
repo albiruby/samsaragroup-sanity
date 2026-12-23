@@ -7,6 +7,10 @@ Format: keep the newest release on top. Dates are ISO (`YYYY-MM-DD`).
 
 ### Changed
 
+- Added the optional `brandColor` field (`#RRGGBB`) to the brand document.
+- Hid `showBrandStrip` in Career Page: the website no longer shows the logo strip.
+- Hid `aboutEyebrow` in Home Page: the website no longer shows that label.
+- Noted in the BRANDS menu that desktop lists the first 6 brands.
 - Updated dev tooling to `@types/react` 19.3.4, `eslint` 10.17.0, and
   `prettier` 3.10.3 (patch; ranges unchanged, lockfile only). Checks remain green.
 - Updated `sanity` and `@sanity/vision` from 6.28.1 to 7.0.0 (major) and

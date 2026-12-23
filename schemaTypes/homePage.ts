@@ -59,7 +59,9 @@ export default defineType({
       title: "Eyebrow",
       type: "string",
       group: "about",
-      description: "Label kecil di atas judul. Contoh: ABOUT US.",
+      hidden: true,
+      readOnly: true,
+      deprecated: { reason: "Label kecil di atas judul About sudah dihapus dari Home." },
       validation: (rule) => rule.max(40),
     }),
     defineField({

@@ -58,7 +58,8 @@ export default defineType({
       title: "Rows",
       type: "array",
       group: "rows",
-      description: "Urutan array = urutan baris di dropdown.",
+      description:
+        "Urutan array = urutan baris di dropdown. Di desktop hanya 6 brand pertama yang tampil, sisanya lewat pencarian dan See All.",
       of: [ROW],
       validation: (rule) => rule.unique(),
     }),
