@@ -11,6 +11,8 @@ Format: keep the newest release on top. Dates are ISO (`YYYY-MM-DD`).
 - Hid `showBrandStrip` in Career Page: the website no longer shows the logo strip.
 - Hid `aboutEyebrow` in Home Page: the website no longer shows that label.
 - Noted in the BRANDS menu that desktop lists the first 6 brands.
+- Described the Gallery as the photo header of the brand page.
+- Removed the arrow from the default "See All Brands" label; the website drops arrows and emoji.
 - Corrected where Card Image, Brand Logo and Menu Image say they appear.
 - Updated dev tooling to `@types/react` 19.3.4, `eslint` 10.17.0, and
   `prettier` 3.10.3 (patch; ranges unchanged, lockfile only). Checks remain green.

@@ -68,8 +68,8 @@ export default defineType({
       title: "See All Brands Link",
       type: "string",
       group: "labels",
-      initialValue: "See All Brands →",
-      description: "Tautan di bawah panel dropdown. Kosongkan untuk menyembunyikannya.",
+      initialValue: "See All Brands",
+      description: "Tautan di bawah panel dropdown. Cukup teks: panah dan emoji otomatis dihapus di website. Kosongkan untuk menyembunyikannya.",
       validation: (rule) => rule.max(40),
     }),
     defineField({

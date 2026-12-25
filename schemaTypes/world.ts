@@ -335,7 +335,7 @@ export default defineType({
       type: "array",
       group: "hero",
       description:
-        "Slider besar di atas halaman brand. Maks 20. Satu gambar tampil sebagai gambar lebar tunggal; dua atau lebih menjadi carousel. Isi alt atau tandai Decorative. Kosongkan untuk menyembunyikan carousel.",
+        "Foto header di atas halaman brand, dengan logo dan tagline di atasnya. Maks 20. Satu gambar tampil diam; dua atau lebih bergantian. Bagian bawah foto tertutup warna brand, jadi pilih foto yang objek utamanya di tengah atau atas. Isi alt atau tandai Decorative. Kosongkan untuk memakai warna brand polos.",
       of: [GALLERY_ITEM],
       validation: (rule) => rule.max(20),
     }),
